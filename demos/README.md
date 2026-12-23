@@ -43,7 +43,7 @@ Pour le régénérer : `blender --background --python blender/maison_demo.py`
   Un scan nécessite OCR + analyse d'image (fiabilité moindre).
 - **DWG** : format propriétaire, non pris en charge (nécessite un convertisseur
   ODA ou LibreDWG).
-- **MCP Blender/LapinBIM** : aucun connecteur MCP disponible dans la session de
-  génération. [Lapin](https://lapinbim.com) est un modéliseur BIM open source
-  natif IFC dont le moteur expose un WebSocket local, interopérable par du code
-  sur une machine locale.
+- **MCP LapinBIM** : le bridge MCP de LapinBIM ne fonctionne qu'avec l'app
+  desktop ouverte sur la machine locale (engine sur `127.0.0.1`) ; il n'est pas
+  accessible depuis la session de génération. Voir le guide pas à pas dans
+  [`lapinbim/README.md`](lapinbim/README.md) (Node.js 22+, connexion MCP, exemple).
