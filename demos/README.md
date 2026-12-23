@@ -9,7 +9,7 @@ Quatre démonstrateurs produits par prompt → code → fichier natif, testés a
 |---------|------|-----------------|--------|
 | `ifc/` | IFC4 natif (BIM ouvert) | `maison_demo.ifc` | ✅ Validé géométriquement (7 solides, kernel ifcopenshell) |
 | `dxf/` | Plan 2D coté | `plan_demo.dxf` | ✅ Relu sans erreur |
-| `blender/` | Script Blender (bpy) | — (à exécuter dans Blender) | ✅ Syntaxe validée, runtime non testable ici |
+| `blender/` | **Fichier Blender natif** + script générateur | `maison_demo.blend` | ✅ Produk avec Blender 4.5.18 LTS headless, rouvert et dimensions validées (7 objets) |
 | `pdf2dxf/` | Reconstitution PDF vectoriel → DXF | `reconstitue.dxf` | ✅ 10 segments réconciliés |
 
 ## Maison démo
@@ -27,16 +27,18 @@ python3 dxf/generate_dxf.py plan_demo.dxf       # plan DXF coté
 python3 pdf2dxf/pdf_to_dxf.py plan.pdf out.dxf  # PDF vectoriel → DXF
 ```
 
-Le script Blender s'ouvre dans Blender (Scripting → Open → Run), ou en ligne de
-commande : `blender --background --python blender/maison_demo.py`.
+Le fichier `blender/maison_demo.blend` s'ouvre directement dans Blender.
+Pour le régénérer : `blender --background --python blender/maison_demo.py`
+(le script sauvegarde le `.blend` à côté de lui en mode headless).
 
 ## Limites connues
 
 - **IFC** : ifcopenshell 0.9 rejette l'attribut `Dimensions` de `IfcSIUnit` et
   certains `float` sur `IfcDimensionalExponents` (bugs du wrapper) ; le script
   les contourne. L'API high-level (`ifcopenshell.api`) a changé en 0.9.
-- **Blender** : non installable dans le sandbox de génération (pas de module
-  `bpy` pour Python 3.12) ; le script est à exécuter sur une machine avec Blender.
+- **Blender** : le `.blend` natif a été produit avec Blender 4.5.18 LTS téléchargé
+  headless dans le sandbox de génération (bibliothèques X11 installées via apt).
+  Le script `maison_demo.py` reste fourni pour régénérer ou modifier le modèle.
 - **PDF scanné** : la chaîne PDF→DXF ne fonctionne que sur du PDF **vectoriel**.
   Un scan nécessite OCR + analyse d'image (fiabilité moindre).
 - **DWG** : format propriétaire, non pris en charge (nécessite un convertisseur

@@ -15,7 +15,7 @@ def box(name, size, location, color=(0.8, 0.8, 0.8, 1.0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=location)
     obj = bpy.context.active_object
     obj.name = name
-    obj.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
+    obj.scale = size
     mat = bpy.data.materials.new(name=f"MAT_{name}")
     mat.diffuse_color = color
     obj.data.materials.append(mat)
@@ -46,3 +46,11 @@ bpy.context.scene.camera = camera
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 10))
 
 print("Maison démo créée : 7 objets.")
+
+# En mode headless (blender --background --python ...), sauvegarde le .blend natif
+# à côté de ce script. Dans l'UI Blender, aucune sauvegarde automatique.
+if bpy.app.background:
+    import os
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "maison_demo.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=out)
+    print("Fichier Blender sauvegardé :", out)
